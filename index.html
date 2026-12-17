@@ -1,107 +1,76 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111411">
-  <meta name="description" content="Framework is an independent media studio in the San Francisco Bay Area. Film, photography and brand storytelling.">
-  <meta property="og:title" content="FRAMEWORK — Independent Media Studio">
-  <meta property="og:description" content="Independent film, photography and visual storytelling in the Bay Area.">
-  <title>FRAMEWORK — Independent Media Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./script.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>35MM Studio — Film &amp; Photography</title>
+<meta name="description" content="Independent automotive films, event coverage and photography in the San Francisco Bay Area.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 5vw;max-width:1900px;background:#141414;color:#f5f3ee;font:16px/1.5 "DM Sans",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover,a[aria-current]{color:#ff8055}
+header,nav,footer,figcaption,.intro{display:flex;align-items:center;justify-content:space-between}
+header,footer{padding:24px 0;border-bottom:1px solid #444}
+.logo{font:bold 27px Arial;letter-spacing:-2px}
+.logo:before{content:"";display:inline-block;width:11px;height:11px;background:#ff7040;margin-right:9px;border-radius:50%}
+nav{gap:clamp(16px,3vw,52px);font-size:15px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(46px,7.2vw,136px);line-height:1;letter-spacing:-.065em;font-weight:500}
+.intro{padding:4vw 0 2.5vw;align-items:end;gap:20px}
+.intro p,figcaption,footer,small{color:#bbb;font-size:14px}
+img{display:block;width:100%;height:clamp(300px,48vh,760px);object-fit:cover;object-position:center 54%;background:#222}
+figcaption{padding:10px 0;font-size:12px}
+section{padding:5vw 0}
+.split{display:grid;grid-template-columns:32% 1fr;gap:2%;border-top:1px solid #444}
+h2{font-weight:500;font-size:18px}
+.copy{font-size:clamp(23px,2.65vw,48px);line-height:1.23;letter-spacing:-.035em;max-width:36ch}
+.copy p+p{margin-top:1em}
+.row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #444;padding:20px 0;gap:12px;font-size:clamp(20px,2.4vw,40px);letter-spacing:-.035em}
+.row small{letter-spacing:0}
+.cta{display:inline-block;margin-top:28px;border-bottom:1px solid #ff8055;padding-bottom:6px}
+footer{border-top:1px solid #444;border-bottom:none;gap:20px}
+main{min-height:72vh}
+@media(max-width:760px){header,.intro,.row{align-items:start;flex-direction:column;gap:12px}nav{width:100%;gap:8px;font-size:14px}.intro,section{padding:36px 0}.split{display:block}h2{margin-bottom:24px;color:#bbb;font-size:16px}img{height:40vh}footer,figcaption{font-size:11px}h1{font-size:11vw}}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" id="top">
-    <a class="brand" href="#top" aria-label="Framework, back to top">FRAMEWORK<span aria-hidden="true">.</span></a>
-    <nav class="desktop-nav" aria-label="Primary navigation">
-      <a href="#work">Work</a><a href="#approach">Approach</a><a href="#studio">Studio</a>
-    </nav>
-    <a class="header-cta" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
-    <button class="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
-  </header>
-  <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation" hidden>
-    <a href="#work">Work</a><a href="#approach">Approach</a><a href="#studio">Studio</a><a href="#contact">Contact</a>
-  </nav>
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-image" role="img" aria-label="Temporary atmospheric image representing cinematic production"></div>
-      <div class="hero-shade"></div>
-      <div class="hero-inner">
-        <div class="hero-topline"><span class="marker"></span><span>INDEPENDENT MEDIA STUDIO</span><span>SAN FRANCISCO BAY AREA</span></div>
-        <h1 id="hero-title">A different<br><em>way of seeing.</em></h1>
-        <div class="hero-bottom">
-          <p>Film, photography and creative direction.<br>Made with intention, down to the last frame.</p>
-          <a href="#work" class="round-link" aria-label="Explore selected work"><span aria-hidden="true">↘</span></a>
-        </div>
-      </div>
-      <span class="vertical-tag">VISUAL STORIES / 001</span>
-      <span class="placeholder-caption">VISUAL PLACEHOLDER · REPLACE WITH SHOWREEL</span>
-    </section>
-
-    <section class="intro section-shell" id="work">
-      <div class="section-number"><span>01 / SELECTED WORK</span><span>AN INTRODUCTION</span></div>
-      <div class="intro-heading"><h2>Work that <em>stays with you.</em></h2><p>Built around a strong idea, a clear point of view, and the details that make a story memorable. Our portfolio is taking shape.</p></div>
-      <div class="projects">
-        <article class="project project-wide">
-          <div class="project-visual"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85" alt="Placeholder photograph of a sports car" loading="lazy"><span class="concept-label">TEMPORARY IMAGE</span></div>
-          <div class="project-details"><div><span class="project-category">AUTOMOTIVE / FILM & PHOTOGRAPHY</span><h3>Form in motion</h3></div><span class="project-arrow" aria-hidden="true">↗</span></div>
-        </article>
-        <article class="project">
-          <div class="project-visual"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1100&q=85" alt="Placeholder architectural photograph for commercial storytelling" loading="lazy"><span class="concept-label">TEMPORARY IMAGE</span></div>
-          <div class="project-details"><div><span class="project-category">COMMERCIAL / CREATIVE DIRECTION</span><h3>Built to be seen</h3></div><span class="project-arrow" aria-hidden="true">↗</span></div>
-        </article>
-        <article class="project">
-          <div class="project-visual"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=85" alt="Placeholder photograph of people collaborating" loading="lazy"><span class="concept-label">TEMPORARY IMAGE</span></div>
-          <div class="project-details"><div><span class="project-category">PEOPLE / COMMUNITY STORIES</span><h3>Human connections</h3></div><span class="project-arrow" aria-hidden="true">↗</span></div>
-        </article>
-      </div>
-      <p class="work-disclaimer">Project titles and images are design placeholders, not a representation of completed client work.</p>
-    </section>
-
-    <section class="approach" id="approach">
-      <div class="section-shell approach-grid">
-        <div class="approach-intro"><div class="section-number light"><span>02 / WHAT WE DO</span></div><h2>Good work begins<br>with <em>curiosity.</em></h2><p>Every production starts by asking the right questions. The answer might be a short film, a single image, or an entire campaign.</p></div>
-        <div class="service-list">
-          <div class="service"><span class="service-num">01</span><h3>Film & video</h3><span class="service-icon">↗</span></div>
-          <div class="service"><span class="service-num">02</span><h3>Automotive</h3><span class="service-icon">↗</span></div>
-          <div class="service"><span class="service-num">03</span><h3>Photography</h3><span class="service-icon">↗</span></div>
-          <div class="service"><span class="service-num">04</span><h3>Brand stories</h3><span class="service-icon">↗</span></div>
-          <div class="service"><span class="service-num">05</span><h3>Community projects</h3><span class="service-icon">↗</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="studio section-shell" id="studio">
-      <div class="section-number"><span>03 / THE STUDIO</span><span>INDEPENDENT BY DESIGN</span></div>
-      <div class="studio-grid">
-        <div><h2>Thoughtfully made.<br><em>Never ordinary.</em></h2></div>
-        <div class="studio-copy">
-          <p>Framework is a developing independent media studio based in the San Francisco Bay Area, with roots in automotive photography and filmmaking.</p>
-          <p>We bring a cinematic sensibility to the work of local brands, people and organizations—balancing craft with a clear purpose.</p>
-          <p class="muted">Framework is a working name. Studio description will be finalized before launch.</p>
-        </div>
-      </div>
-      <div class="community">
-        <span class="eyebrow">THE BIGGER PICTURE</span>
-        <p>Some stories deserve a bigger audience, even when the budget is small.</p>
-        <span>We're exploring ways to support local community organizations through accessible visual storytelling.</span>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="section-shell">
-        <div class="section-number light"><span>04 / CONTACT</span><span>THE NEXT FRAME</span></div>
-        <h2>Have a story<br><em>worth telling?</em></h2>
-        <div class="contact-row"><p>New ideas, collaborations and projects start with a conversation.</p><div class="contact-status"><span class="status-light"></span> INQUIRIES OPENING SOON</div></div>
-        <p class="contact-note">Contact information will be added before the site is used for client inquiries.</p>
-      </div>
-    </section>
-  </main>
-  <footer class="footer section-shell"><a class="brand" href="#top">FRAMEWORK<span aria-hidden="true">.</span></a><span>BAY AREA, CALIFORNIA</span><span>© <span id="year"></span> FRAMEWORK</span><a href="#top">BACK TO TOP ↑</a></footer>
-</body>
-</html>
+<header><a class="logo" href="#work">35MM Studio</a>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#bio">Bio</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>
+<main data-page="work">
+<div class="intro"><h1>Film &amp; Photography</h1><p>San Francisco Bay Area</p></div>
+<figure><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=1800&amp;q=85" alt="Sports car, stock photograph"><figcaption><span>Automotive</span><span>Reference image via Unsplash</span></figcaption></figure>
+<section class="split" style="border:0"><h2>My work</h2><div><p class="copy">I make short films and photographs about cars, the people who own them, and the events that bring them together.</p><a class="cta" href="#experience">View experience ↗</a></div></section>
+</main>
+<main data-page="bio">
+<div class="intro"><h1>Bio</h1></div>
+<section class="split"><h2>Behind the camera</h2><div><div class="copy"><p>I’m a filmmaker and photographer based in the San Francisco Bay Area. Most of my work starts at car meets and motorsport events.</p><p>I shoot stills and video, then edit the footage in DaVinci Resolve. I also work on short films and community projects around the Bay Area.</p></div><a class="cta" href="#contact">Get in touch ↗</a></div></section>
+</main>
+<main data-page="experience">
+<div class="intro"><h1>Experience</h1></div>
+<section class="split"><h2>Independent work</h2><div><div class="row">Automotive photography<small>Car meets & shows</small></div>
+<div class="row">Event coverage<small>Motorsport</small></div>
+<div class="row">Short films<small>Camera & editing</small></div></div></section>
+</main>
+<main data-page="contact">
+<div class="intro"><h1>Contact</h1></div>
+<section class="split"><h2>Project inquiries</h2><div><p class="copy">For a shoot or collaboration, please include the location, your preferred dates, and what you’d like photographed or filmed.</p><p class="cta">Booking details coming soon</p></div></section>
+</main>
+<footer><a href="#work">35MM Studio</a><span>San Francisco Bay Area</span><a href="#contact">Contact ↗</a></footer>
+<script>
+function showPage() {
+  const pages = [...document.querySelectorAll('main')];
+  const current = pages.find(page => '#' + page.dataset.page === location.hash) || pages[0];
+  pages.forEach(page => page.hidden = page !== current);
+  document.querySelectorAll('nav a').forEach(link => {
+    if (link.hash === '#' + current.dataset.page) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+  document.title = current.querySelector('h1').textContent + ' — ' + document.querySelector('.logo').textContent;
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', showPage);
+showPage();
+</script>
+</body></html>
