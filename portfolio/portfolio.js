@@ -19,7 +19,7 @@ function renderProjects(){
   const b=el('button','project');b.type='button';b.setAttribute('aria-label','View '+p.title);
   const frame=el('div','frame');imageOrPlaceholder(frame,p.images,p.tags.includes('film')&&!p.tags.includes('automotive')?'Film & stills':'Photography');
   const meta=el('div','project-meta'),left=el('div');left.append(el('span','project-title',p.title),el('span','project-category',p.category));meta.append(left,el('span','project-year',p.year));b.append(frame,meta);
-  b.addEventListener('click',()=>{activeIndex=i;lastTrigger=b;showProject();dialog.showModal()});grid.append(b);
+  b.addEventListener('click',()=>{activeIndex=i;lastTrigger=b;showProject();dialog.showModal();document.documentElement.classList.add('dialog-open')});grid.append(b);
  });
 }
 function showProject(){
@@ -39,5 +39,5 @@ document.querySelector('#close-dialog').addEventListener('click',()=>dialog.clos
 document.querySelector('#prev-project').addEventListener('click',()=>{if(activeIndex>0){activeIndex--;showProject()}});
 document.querySelector('#next-project').addEventListener('click',()=>{if(activeIndex<visibleProjects.length-1){activeIndex++;showProject()}});
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
-dialog.addEventListener('close',()=>lastTrigger?.focus());
+dialog.addEventListener('close',()=>{document.documentElement.classList.remove('dialog-open');lastTrigger?.focus({preventScroll:true});});
 renderProjects();

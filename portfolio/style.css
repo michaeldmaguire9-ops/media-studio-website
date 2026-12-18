@@ -70,3 +70,33 @@ nav .nav-contact[aria-current="page"]{background:var(--ink);color:var(--paper)}
  .contact-page h1{font-size:clamp(52px,13vw,84px)}
  .preview-label{font-size:11px;top:8px;left:8px}
 }
+
+/* Prevent mobile browser-toolbar changes and horizontal overflow from shifting the layout. */
+html,body{max-width:100%;overflow-x:clip}
+html{overscroll-behavior-y:none;scrollbar-gutter:stable}
+html.dialog-open{overflow:hidden}
+body{min-height:100svh}
+main,section,figure,.container,.header-inner,.intro-side,.bio,.contact-links{min-width:0}
+.intro h1{white-space:normal;line-height:.96}
+.hero img{height:auto}
+.contact-links a{max-width:100%;overflow-wrap:anywhere}
+dialog{max-height:calc(100svh - 32px);overflow:auto;overscroll-behavior:contain}
+.project img{transition:none}
+.project:hover img{transform:none}
+@media(max-width:640px){
+ html{scrollbar-gutter:auto}
+ body{display:block;min-height:0}
+ main{min-height:0}
+ .motion-page,.contact-page{min-height:0}
+ .header-inner{gap:12px}
+ .intro h1{font-size:clamp(34px,10.5vw,65px);letter-spacing:-.075em}
+ .intro-side{flex-wrap:wrap;gap:9px}
+ .about .bio-layout{align-items:start}
+ .bio p{margin-top:10px}
+ .contact-page h1{overflow-wrap:normal}
+}
+@media(hover:none){
+ .project:hover .project-title{text-decoration:none}
+ .project:hover .pending{border-color:#d9d9d2}
+ .nav-contact:hover{background:transparent;color:var(--ink)}
+}
