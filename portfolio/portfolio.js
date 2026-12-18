@@ -5,8 +5,7 @@ const projects = [
  {title:'Ferrari Challenge',category:'Motorsport photography & film',tags:['automotive','film'],year:'Motorsport',description:'Motorsport coverage with a focus on the circuit, the details of the cars, and the energy of a race weekend.',images:[]},
  {title:'Velocity Invitational',category:'Automotive photography',tags:['automotive'],year:'2026',description:'Independent coverage of Velocity Invitational, featuring automotive culture and historic and modern competition cars.',images:[]},
  {title:'Marin Water',category:'Award-winning film',tags:['film','other'],year:'2026',description:'Winner of the 2026 Marin Water video contest. The film and its context will be added here.',images:[]},
- {title:'Personal photography',category:'Editorial & personal work',tags:['other'],year:'Selected work',description:'A curated collection of personal photographs outside motorsport and automotive events.',images:[]},
- {title:'Live performance',category:'Event photography & film',tags:['film','other'],year:'Selected work',description:'Selected coverage of theater and live music performances.',images:[]}
+ {title:'Personal photography',category:'Editorial & personal work',tags:['other'],year:'Selected work',description:'A curated collection of personal photographs outside motorsport and automotive events.',images:[]}
 ];
 const grid=document.querySelector('#projects');
 const dialog=document.querySelector('#project-dialog');
