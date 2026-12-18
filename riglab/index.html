@@ -1,0 +1,121 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>RigLab • Camera kit builder</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1380px;padding:0 4%;background:#101214;color:#f7f8f4;font:15px/1.45 Arial,sans-serif}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}header{padding:20px 0;border-bottom:1px solid #34383a;margin-bottom:32px}strong{font-size:24px;letter-spacing:-1px}strong:before{content:'◉';color:#c6fa63;margin-right:9px}button,select,input{min-width:0;max-width:100%;padding:11px 14px;background:#25292d;border:1px solid #42474b;border-radius:9px;color:inherit;font:inherit}button,select,summary{cursor:pointer}button:hover,select:hover{border-color:#c6fa63}.on,.go{background:#c6fa63;color:#111;font-weight:bold;border-color:transparent}select,input{width:100%}label,small,p,summary{color:#b2bac2}label{display:block;margin:17px 0 7px}em{display:block;color:#c6fa63;font:12px monospace;letter-spacing:2px;margin:10px 0 20px}h1,h2{letter-spacing:-.05em;line-height:1.05;margin:0 0 14px}h1{font-size:clamp(34px,4vw,58px)}h2{font-size:24px}article{background:#191c1f;border:1px solid #33383c;border-radius:18px;padding:22px;margin-bottom:18px}.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}.grid>*{min-width:0}.chips button{margin:3px 4px 3px 0}.go{width:100%;margin:20px 0 6px;padding:15px}.row{display:block;margin:8px 0;text-align:left;width:100%}.row small{display:block;margin-top:4px}a{color:#c6fa63;text-decoration:none}.warn{color:#ffc18e;margin:10px 0}.stats{padding:20px 0}.stats b{display:block;font-size:24px}progress{accent-color:#c6fa63;width:44%}.bar{margin:10px 0}#stage{height:435px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 47% 38%,#5e676f,#252b30 70%);border-radius:18px;touch-action:none;cursor:grab;user-select:none}#rig,#rig div{position:absolute;transform-style:preserve-3d}#rig{top:48%;left:50%;pointer-events:none}#rig i{position:absolute;backface-visibility:visible;border:1px solid #ffffff10}#stage:before{content:'';position:absolute;bottom:17%;left:25%;width:50%;height:7%;background:#0008;filter:blur(16px);border-radius:100%}.tools{position:absolute;bottom:14px;left:14px;right:14px}.tools button{padding:6px 10px}.tag{position:absolute;top:16px;left:17px;font:12px monospace;letter-spacing:1px}.intro{padding:20px 0}.intro h1{font-size:clamp(45px,6vw,80px)}.intro p{max-width:430px;font-size:17px}.intro #stage{height:340px}footer{padding:24px 0 40px;color:#9ba3a9;font-size:13px}form{display:flex;gap:5px;margin:12px 0}
+@media(max-width:800px){.grid{display:block}header{margin-bottom:10px}article{padding:15px}.intro #stage{height:245px}.intro{padding:8px 0 16px}#stage{height:340px}button{padding:9px}nav{gap:5px}.stats b{font-size:20px}.tools small{display:none}}
+.jump{margin-top:12px}.item{border-bottom:1px solid #363b40;padding:10px 0}details{margin-top:16px}summary{color:#d2ebaf}article{scroll-margin-top:15px}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #c6fa63}.tools{z-index:3}.tag{pointer-events:none} @media(max-width:800px){.jump button{font-size:13px}.intro h1 br{display:none}.intro h1{font-size:36px}.intro #stage{height:210px}} </style>
+<header><strong>RigLab</strong><nav><button onclick="quiz()">Find a kit</button><button onclick="work()">Workbench</button><button onclick="presets()">Presets</button></nav></header>
+<main id=app></main><footer>RIGLAB  /  FREE BETA &nbsp; · &nbsp; Illustrative USD pricing, approximate weights and subjective scores. Body weights vary in battery and media inclusion. Manual catalog updates. Verify exact equipment specs and prices before purchase.</footer>
+<script>
+const cameras=[
+['Canon EOS R100',450,356,'RF','APS-C',6,5,4,7],
+['Canon EOS R50',680,375,'RF','APS-C',8,7,5,9],
+['Sony ZV-E10',700,343,'E','APS-C',7,7,5,8],
+['Nikon Z50II',910,550,'Z','APS-C',8,8,6,9],
+['Fujifilm X-M5',800,355,'X','APS-C',8,8,6,7],
+['Canon EOS R8',1400,461,'RF','Full frame',8,8,9,9],
+['Sony FX30',1800,646,'E','APS-C',5,9,7,9],
+['Panasonic S5 IIX',2100,740,'L','Full frame',8,9,9,8],
+['Sony α7 IV',2300,658,'E','Full frame',9,8,9,9],
+['Canon EOS R6 II',2100,670,'RF','Full frame',9,9,9,9],
+['Nikon Z6III',2500,760,'Z','Full frame',9,9,9,9],
+['Fujifilm X-H2S',2500,660,'X','APS-C',9,9,7,8],
+['Sony FX3',3900,715,'E','Full frame',6,10,10,9],
+['Canon EOS R5 C',3600,770,'RF','Full frame',10,10,8,8],
+['Canon EOS C70',4500,1190,'RF','Super 35',1,10,8,8],
+['Canon EOS C80',5500,1300,'RF','Full frame',1,10,10,9],
+['Sony FX6',6000,890,'E','Full frame',1,10,10,9],
+['Canon EOS C400',8000,1540,'RF','Full frame',1,10,10,9]]
+const parts=[
+[['Body only',0,0],['Compact prime',250,180],['Standard zoom',550,430],['Fast f/2.8 zoom',1450,850],['Telephoto zoom',1700,1250]],
+[['Onboard only',0,0],['Directional mic',130,105],['Wireless lav kit',290,95],['XLR mic + recorder',620,510]],
+[['Built-in display',0,0],['5″ monitor',380,410]],
+[['Handheld',0,0],['Cage + handle',175,320],['Tripod kit',320,2100],['3 kg gimbal',600,1250]],
+[['Basic media',55,15],['Media + spare battery',190,115],['Media + power kit',420,760]]]
+const $=id=>document.getElementById(id),app=$('app'),money=n=>'$'+n.toLocaleString('en-US'),kg=n=>(n/1000).toFixed(2)+' kg',mounts=['Any','RF','E','Z','X','L'],uses=['Hybrid','Photography','Film','Interviews','Motorsport','Travel'],traits=['Detail','Video','Low light','Autofocus','Audio','Portability','Value'],labels=['Lens','Audio','Monitoring','Support','Power & media']
+let s={c:6,p:[2,1,1,0,0],budget:2500,limit:0,use:0,priority:[1,3],mount:0,lm:0},saved={},list=[],warnings=[],current
+try{saved=JSON.parse(localStorage.riglab01||'{}')}catch{}
+function select(id,arr,index,change=''){return '<select id="'+id+'" onchange="'+change+'">'+arr.map((x,i)=>'<option value="'+i+'" '+(i===index?'selected':'')+'>'+x+'</option>').join('')+'</select>'}
+function quiz(){scrollTo(0,0);app.innerHTML=`<div class=grid><div class=intro><em>01 / CAMERA FINDER</em><h1>What do you <br>shoot?</h1><p>Compare 18 camera bodies and build a complete kit around your budget.</p>${stage()}</div>
+<article><h2>Set your brief</h2><label>Shooting style</label><div class=chips id=use></div><label for=budget>Full kit budget · USD</label><input id=budget type=number value="${s.budget}"><label>Priorities · up to three</label><div class=chips id=pri></div><label for=mount>Preferred native lens mount</label>${select('mount',mounts,s.mount)}<label for=limit>Packed weight limit · kg (optional)</label><input id=limit type=number step=.1 placeholder="No limit" value="${s.limit||''}"><button class=go onclick="generate()">Compare kits →</button><small>Free to explore · Presets stay on your device</small></article></div>`;chips();model()}
+function chips(){ $('use').innerHTML=uses.map((v,i)=>`<button class="${s.use===i?'on':''}" onclick="s.use=${i};chips()">${v}</button>`).join('')
+$('pri').innerHTML=traits.map((v,i)=>`<button class="${s.priority.includes(i)?'on':''}" onclick="toggle(${i})">${v}</button>`).join('')}
+function toggle(i){let a=s.priority;if(a.includes(i))a.splice(a.indexOf(i),1);else if(a.length<3)a.push(i);chips()}
+function generate(){let n=+$('budget').value,w=+$('limit').value;if(!(n>0)||w<0)return alert('Check your budget and weight');Object.assign(s,{budget:n,limit:w,mount:+$('mount').value});choose(rank()[0])}
+function calc(c,p){let a=cameras[c],sum=k=>p.reduce((n,v,i)=>n+parts[i][v][k],a[k]),cost=sum(1),mass=sum(2),scores=[...a.slice(5),[3,6,8,9][p[1]],Math.max(1,11-Math.round(mass/340)),Math.max(1,10-Math.floor(cost/850))]
+let weights=[[3,3,1,2,1,1,1],[5,0,1,3,0,1,1],[0,5,2,1,2,1,1],[0,2,1,1,5,1,1],[2,2,1,5,0,1,1],[2,2,1,2,0,5,1]][s.use].map((v,i)=>v+(s.priority.includes(i)?4:0))
+let score=Math.round(10*scores.reduce((n,x,i)=>n+x*weights[i],0)/weights.reduce((x,y)=>x+y))
+let penalty=Math.max(0,cost/s.budget-1)+(s.limit?Math.max(0,mass/(1000*s.limit)-1):0)
+return {c,p,cost,mass,scores,score,penalty}}
+function rank(){let all=[],order=(a,b)=>a.penalty-b.penalty||b.fit-a.fit||a.cost-b.cost
+cameras.forEach((a,c)=>{if(s.mount&&mounts[s.mount]!=a[3])return
+let options=[];for(let l=1;l<=4;l++)for(let m=0;m<4;m++){if(c===16&&[1,2].includes(m))continue
+let r=calc(c,[l,m,0,0,0]);r.fit=r.score+[[2,7,9,1],[4,6,9,4],[4,6,9,1],[7,5,7,0],[0,4,5,15],[6,9,4,1]][s.use][l-1]+(s.use===3&&m===2?5:0)-(m===3&&s.use!==3?4:0);options.push(r)}
+all.push(options.sort(order)[0])});return all.sort(order)}
+function choose(r){s.c=r.c;s.p=r.p.slice();s.lm=0;work()}
+function link(q){return '<a target="_blank" rel="noopener" href="https://www.bhphotovideo.com/c/search?q='+encodeURIComponent(q)+'">Search ↗</a>'}
+function items(){return [cameras[s.c],...parts.map((row,i)=>row[s.p[i]])]}
+function breakdown(r){return `<article><h2>Kit breakdown</h2>${items().map(([n,c,w])=>`<div class="line item"><span>${n}</span><small>${w} g · ${money(c)}</small></div>`).join('')}<div class="line item"><b>${r.cost>s.budget?'Over budget':'Budget left'}</b><b>${money(Math.abs(s.budget-r.cost))}</b></div>
+<details><summary>What else should I allow for?</summary><p>Check media speed for your recording mode. Add filters, chargers, adapters, mounts, a bag and tax separately. Packed weight includes support and spare gear.</p></details><button class=go onclick="downloadKit()">Download parts list ↓</button></article>`}
+function downloadKit(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['RigLab • '+uses[s.use],...items().map(([n,c,w])=>n+' | '+money(c)+' | '+w+' g'), 'Lens mount: '+(s.lm?mounts[s.lm]:cameras[s.c][3]),'Estimated total '+money(current.cost)+' • '+kg(current.mass),...warnings,'Illustrative estimates only. Verify exact specs before purchase.'].join('\\n')],{type:'text/plain'}));a.download='RigLab-kit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function work(top=true){if(top)scrollTo(0,0)
+let a=cameras[s.c],r=current=calc(s.c,s.p),[l,m,d,h,e]=s.p;list=rank();warnings=[]
+if(r.cost>s.budget)warnings.push(money(r.cost-s.budget)+' over budget.')
+if(s.limit&&r.mass>s.limit*1000)warnings.push('Above packed weight limit.')
+if(!l)warnings.push('No lens included.')
+if(l&&s.lm&&mounts[s.lm]!==a[3])warnings.push('Mount mismatch. Choose a native '+a[3]+' lens.')
+if(!m)warnings.push('No dedicated microphone. Plan sound separately.')
+if(m===3)warnings.push('Separate recorder requires sync and cables.')
+if((m===1||m===2)&&s.c===16)warnings.push('Verify FX6 audio routing via XLR handle.')
+if(d)warnings.push('Check monitor input, cable, power and mount.')
+if(h===3)warnings.push((r.mass-1250>3000?'Exceeds':'Within')+' nominal 3 kg payload counting all non-gimbal parts. Verify balance and clearance.')
+if(s.c===13)warnings.push('R5 C lacks in-body stabilization. Consider stabilized glass or support.')
+if(l&&a[4]==='Full frame')warnings.push('Use a full-frame lens for full sensor coverage. Matching mounts alone do not guarantee coverage.')
+if(s.use===4&&l!==4)warnings.push('Check reach from your shooting position.')
+if(s.use===1&&s.c>=14)warnings.push('Cinema body. Consider a stills camera for photography.')
+if(!e&&s.c>=14)warnings.push('Allow extra for cinema batteries and high-speed media.')
+app.innerHTML=`<div class=line><em>${uses[s.use].toUpperCase()} / ${money(s.budget)} LIMIT</em><button onclick="save()">＋ Save preset</button></div><div class=grid><div><h1>${a[0]}</h1><p>${a[4]} · ${a[3]} mount · ~${a[2]} g body reference</p>${stage()}
+<div class="chips jump"><button onclick="$('edit').scrollIntoView()">Edit parts</button><button onclick="$('compare').scrollIntoView()">Compare</button><button onclick="$('checks').scrollIntoView()">Fit checks</button></div><div class="line stats"><div><small>Kit estimate</small><b>${money(r.cost)}</b></div><div><small>Packed weight</small><b>${kg(r.mass)}</b></div><div><small>Match</small><b style="color:#c6fa63">${r.score}/100</b></div></div>
+${breakdown(r)}<article><h2>Kit review</h2><p>Strongest · ${traits[r.scores.indexOf(Math.max(...r.scores))]} &nbsp; / &nbsp; Trade-off · ${traits[r.scores.indexOf(Math.min(...r.scores))]}</p>
+${traits.map((v,i)=>`<div class="line bar"><span>${v}</span><progress max=10 value=${r.scores[i]}></progress><b>${r.scores[i]}</b></div>`).join('')}
+<details><summary>How we rank</summary><p>Subjective ratings out of 10. Match equals weighted average × 10. Shooting style sets the weights and each priority adds four. Audio reflects the setup. Portability and value reward lighter and cheaper kits. Ranking favors staying within limits, then adds bonuses for lens and microphone suitability.</p></details></article>
+<article id=compare><h2>Suggested kits</h2><p>${list[0].penalty?'No exact fit. Closest options below.':'Select a starting kit to replace your current parts.'}</p>${list.slice(0,4).map((x,i)=>`<button class=row onclick="choose(list[${i}])"><b>${cameras[x.c][0]} · ${money(x.cost)}</b><small>${parts[0][x.p[0]][0]} + ${parts[1][x.p[1]][0]} · ${kg(x.mass)} · ${x.penalty?'Outside limits':x.score+'/100'}</small></button>`).join('')}</article></div>
+<div><article id=edit><h2>Build your rig</h2><label for=cam>Camera body · ${link(a[0])}</label>${select('cam',cameras.map(x=>x[0]+' · '+money(x[1])),s.c,'s.c=+this.value;work(false)')}
+${parts.map((row,i)=>`<label for=p${i}>${labels[i]} · ${row[s.p[i]][2]} g &nbsp; ${s.p[i]?link((i===0?a[3]+' mount '+a[4]+' ':'')+row[s.p[i]][0]):''}</label>${select('p'+i,row.map(x=>x[0]+' · '+money(x[1])),s.p[i],'s.p['+i+']=+this.value;work(false)')}${i===0&&l?'<label for=lm>Lens mount</label>'+select('lm',['Auto · '+a[3],...mounts.slice(1)],s.lm,'s.lm=+this.value;work(false)'):''}`).join('')}</article>
+<article id=checks><h2>Fit checks</h2>${warnings.map(x=>'<div class=warn>△ '+x+'</div>').join('')||'<p>No basic conflicts detected.</p>'}<small>Confirm sensor coverage, power, connectors, media speed and cage fit. Model uses generic parts and omits cables and loose accessories.</small></article>
+<article><h2>Ask about this rig</h2><small>Local rules · no AI service</small><form onsubmit="event.preventDefault();ask(this.elements[0].value)"><input placeholder="How can I cut weight?" required><button>Ask</button></form><div class=chips>${['Budget','Audio','Fit','Weight'].map(x=>`<button onclick="ask('${x}')">${x}</button>`).join('')}</div><p id=reply aria-live=polite></p></article></div></div>`;model()}
+function ask(q){let x=q.toLowerCase(),r=current;$('reply').textContent=/audio|sound|mic/.test(x)?'Audio '+r.scores[4]+'/10. '+['Use a lav for interviews.','Keep a directional mic close to the speaker.','Monitor for interference and clothing noise.','Record a clap for syncing.'][s.p[1]]:/weight|light|heavy|budget|cheap|cost|price/.test(x)?(()=>{let k=/weight|light|heavy/.test(x)?2:1;let o=s.p.map((v,i)=>[parts[i][v][k]-parts[i][i===0?1:0][k],labels[i]]).sort((a,b)=>b[0]-a[0])[0];return o[0]>0?'Switch '+o[1].toLowerCase()+' to '+(o[1]==='Lens'?'a compact prime':'the base option')+' to save '+(k===2?kg(o[0]):money(o[0]))+'.':'Parts already minimal. Compare another body.'})():/fit|mount|compat|gimbal/.test(x)?'Native mount '+cameras[s.c][3]+'. '+(warnings.join(' ')||'Verify specific parts.'):'Try audio, budget, weight or fit.'}
+function save(){let n=prompt('Preset name',cameras[s.c][0]+' • '+uses[s.use]);if(!n?.trim())return;let k='@'+n.trim();if(saved[k]&&!confirm('Replace preset?'))return;saved[k]=structuredClone(s);persist();presets()}
+function persist(){try{localStorage.riglab01=JSON.stringify(saved)}catch{alert('Session only. Storage unavailable.')}}
+function presets(){scrollTo(0,0);app.innerHTML='<article><h1>Presets</h1><p>Saved in this browser. Use Save preset on the workbench to add a kit.</p>'+Object.keys(saved).map((k,i)=>{let t=saved[k],r=calc(t.c,t.p);return `<hr><b>${k.slice(1).replaceAll('&','&amp;').replaceAll('<','&lt;')}</b><p>${cameras[t.c][0]} · ${money(r.cost)} · ${kg(r.mass)}</p><button onclick="s=structuredClone(Object.values(saved)[${i}]);work()">Open</button> <button onclick="removeKit(${i})">Delete</button>`}).join('')+'<button class=go onclick="work()">Back to rig</button></article>'}
+function removeKit(i){if(confirm('Delete preset?')){delete saved[Object.keys(saved)[i]];persist();presets()}}
+let yaw=34,pitch=-17,zoom=1,spread=false
+function stage(){return '<div id=stage tabindex=0 aria-label="Drag or use arrow keys to rotate"><div id=rig></div><span class=tag>360° / CONCEPT MODEL</span><div class="line tools"><small>Drag to orbit</small><nav><button onclick="zoom*=.88;rotate()">−</button><button onclick="yaw=34;pitch=-17;zoom=1;spread=false;model()">Reset</button><button onclick="zoom*=1.13;rotate()">+</button><button onclick="spread=!spread;model()">Explode</button></nav></div></div>'}
+function rotate(){if(!$('rig'))return;zoom=Math.min(2,Math.max(.45,zoom));let el=$('stage'),k=Math.min(el.clientWidth/330,el.clientHeight/305)*zoom*(spread?.78:1)*(s.p[3]>=2?.82:1);$('rig').style.transform='perspective(900px) scale3d('+k+','+k+','+k+') rotateX('+pitch+'deg) rotateY('+yaw+'deg) translateZ(-28px)'}
+function model(){let out='',big=s.c>=14,flat=[2,4,6,12].includes(s.c),z=big?43:26,y=flat?33:big?51:40,g=spread?38:0,[l,m,d,h,e]=s.p
+function panel(x,y,z,w,h,t,b,r=0){out+='<i style="width:'+w+'px;height:'+h+'px;left:'+(-w/2)+'px;top:'+(-h/2)+'px;transform:translate3d('+x+'px,'+y+'px,'+z+'px) '+t+';background:'+b+';border-radius:'+r+'%"></i>'}
+let front='linear-gradient(135deg,#44494e,#1b1e22 65%)',side='#16191c',top='#575e65',silver='#a4a7ac',red='#e74c33'
+function box(x,Y,Z,w,H,D,b=front){for(let n of [-1,1]){panel(x,Y,Z+n*D/2,w,H,'',b);panel(x+n*w/2,Y,Z,D,H,'rotateY(90deg)',side);panel(x,Y+n*H/2,Z,w,D,'rotateX(90deg)',n<0?top:side)}}
+function barrel(x,Y,Z,r,D,color){for(let j=0;j<48;j++){let a=Math.PI*j/24,v=Math.round(33-14*Math.sin(a)+(j%2)*9);panel(x+r*Math.cos(a),Y+r*Math.sin(a),Z+D/2,D,r*.136,'rotateZ('+j*7.5+'deg) rotateY(90deg)',color||'rgb('+v+','+(v+3)+','+(v+7)+')')}for(let f of [0,D])panel(x,Y,Z+f,r*2,r*2,'',color||side,50)}
+box(0,0,0,136,y*2,z*2);box(-54,1,z+10,32,y*2-5,31,side)
+for(let j=0;j<9;j++)box(-54,-y+19+j*5,z+26,26,1,1)
+if(!flat&&!big){box(3,-y-8,-5,43,16,35);box(3,-y-9,-25,28,12,8,side)}
+box(-8,0,-z-4,94,61,7,side);panel(-8,0,-z-8,86,54,'','linear-gradient(150deg,#5b8597,#17242f 65%)')
+for(let j=0;j<4;j++)box(52,-21+j*13,-z-2,8,6,5)
+box(-44,-y-4,0,24,8,21);panel(-51,-y-5,z+13,13,13,'rotateX(90deg)',red,50);box(47,-y-4,0,23,8,18)
+panel(52,-18,z+1,16,4,'',silver);panel(51,16,z+1,6,6,'',red,50)
+barrel(6,3,z,34,5,silver);barrel(6,3,z+5,30,3,side)
+if(l){let t=z+8+g,L=[0,42,68,91,133][l],r=29+2*l
+barrel(6,3,t,30,10);barrel(6,3,t+10,r,L);barrel(6,3,t+14,r+1,3,red);barrel(6,3,t+L*.58,r+1,6,side);barrel(6,3,t+L+6,r+2,6,side)
+panel(6,3,t+L+13,r*1.72,r*1.72,'','radial-gradient(circle at 35% 29%,#8dc9c9 1%,transparent 12%),radial-gradient(circle,#070a0f 22%,#213645 28%,#0e1821 39%,#34505a 48%,#08090a 53%,#36393e 60%,#14171a 64%)',50)}
+if(d){let Y=-y-58-g;box(0,Y+38,0,12,25,12);box(0,Y,0,104,60,14,side);panel(0,Y,-8,95,52,'','linear-gradient(35deg,#2d677c,#0e1926)')}
+if(m){let X=54+g,Y=-y-24-g;box(X,Y+15,0,10,20,10);if(m===2)box(X,Y,0,28,18,23);else{barrel(X,Y,-37,9,62);barrel(X,Y,24,13,50,side);barrel(X,Y,19,10,4,red)}}
+if(h===1){for(let n of [-1,1])box(n*(73+g),0,0,7,y*2+10,40);box(0,y+5+g,0,150,8,45);box(-37,-y-18-g,0,12,36,13);box(-37,-y-35-g,0,19,12,70)}
+if(h>=2){let Y=y+g+5;box(0,Y,0,65,10,50);box(0,Y+17,0,30,26,30);if(h===2){for(let j=0;j<3;j++){out+='<div style="transform:translateY('+(Y+26)+'px) rotateY('+j*120+'deg) rotateX(35deg)">';box(0,50,0,12,100,12);out+='</div>'}}else{box(0,Y+66,0,23,80,24);box(-48,Y+17,0,108,12,12);box(-95,Y-16,0,12,72,12);barrel(-95,Y-48,-14,16,28)}}
+if(e===2)box(0,0,-z-31-g,65,84,35,side)
+$('rig').innerHTML=out;rotate();let el=$('stage'),point
+el.onpointerdown=v=>{if(v.target.closest('button'))return;el.setPointerCapture(v.pointerId);point=v}
+el.onpointermove=v=>{if(point){yaw+=(v.clientX-point.clientX)*.6;pitch-=(v.clientY-point.clientY)*.6;point=v;rotate()}}
+el.onlostpointercapture=()=>point=null
+el.onkeydown=v=>{if(v.key.startsWith('Arrow')){v.preventDefault();yaw+=v.key==='ArrowLeft'?-12:v.key==='ArrowRight'?12:0;pitch+=v.key==='ArrowUp'?12:v.key==='ArrowDown'?-12:0;rotate()}}}
+window.onresize=rotate;quiz()
+</script></html>
