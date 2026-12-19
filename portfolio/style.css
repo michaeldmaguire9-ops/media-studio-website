@@ -209,3 +209,7 @@ dialog p{color:var(--muted);margin-bottom:24px;max-width:650px}
  .motion-secondary{grid-template-columns:1fr;gap:20px;margin-top:30px;padding-top:22px}
  .motion-portrait{max-width:240px}
 }
+
+/* The lead portrait is intentionally held until a replacement is selected. */
+.about-without-portrait{grid-template-columns:1fr}
+.about-without-portrait .bio{margin-top:24px;max-width:760px}
