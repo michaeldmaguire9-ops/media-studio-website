@@ -261,3 +261,15 @@ dialog p{color:var(--muted);margin-bottom:24px;max-width:650px}
  .production-grid img{height:auto;aspect-ratio:auto}
  .production-grid figure:nth-child(3){max-width:320px}
 }
+
+/* Click-to-play movie cards preserve page speed and natural scrolling. */
+.motion-intro{align-items:end;padding-bottom:26px;margin-bottom:30px}
+.film-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.film-project{min-width:0}
+.film-project video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#111}
+.film-meta{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:13px 0 18px;border-bottom:1px solid var(--line)}
+.film-meta h2{font-size:clamp(23px,2.7vw,36px);line-height:1.15}
+.film-meta p,.film-meta>span{font-size:14px;color:var(--muted);margin-top:5px}
+.film-meta>span{white-space:nowrap}
+.motion-bottom{padding-top:28px}
+@media(max-width:720px){.film-grid{grid-template-columns:1fr;gap:28px}.motion-intro{margin-bottom:21px}.film-meta h2{font-size:25px}}
