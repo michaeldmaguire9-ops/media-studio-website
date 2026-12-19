@@ -8,6 +8,29 @@
 <meta name="theme-color" content="#f8f8f6">
 <title>Motion — Michael Maguire</title>
 <link rel="stylesheet" href="style.css?v=12">
+<style>
+.reel-feature{margin:0;min-width:0}
+.reel-frame{position:relative;aspect-ratio:16/9;background:#141414;overflow:hidden}
+.reel-launch{display:block;position:absolute;inset:0;color:#fff;text-decoration:none!important}
+.reel-launch img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
+.reel-launch:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent 48%);pointer-events:none}
+.reel-call{position:absolute;z-index:1;left:clamp(16px,3vw,38px);bottom:clamp(16px,3vw,38px);display:flex;align-items:center;gap:13px;font-size:clamp(17px,2.1vw,28px);font-weight:600;letter-spacing:-.02em}
+.reel-play-icon{border:1px solid white;border-radius:50%;width:50px;height:50px;display:grid;place-items:center;flex:none;background:#17181630}
+.reel-play-icon:before{content:"";display:block;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:13px solid white;margin-left:3px}
+.reel-launch:hover .reel-play-icon{background:white}
+.reel-launch:hover .reel-play-icon:before{border-left-color:#181916}
+.reel-launch:focus-visible{outline:2px solid white;outline-offset:-5px}
+.reel-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.reel-launch[hidden],.reel-reset[hidden]{display:none}
+.reel-caption{display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:10px}
+.reel-links{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 18px}
+.reel-links a,.reel-reset{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.reel-reset{border:0;padding:0;background:none;font:inherit;cursor:pointer}
+.motion-reel{margin-bottom:clamp(26px,4.5vw,55px)}
+.motion-reel .film-meta{align-items:center}
+.motion-reel .reel-caption{margin-top:8px}
+@media(max-width:600px){.reel-play-icon{width:38px;height:38px}.reel-play-icon:before{border-top-width:6px;border-bottom-width:6px;border-left-width:10px}.reel-caption{font-size:12px}.reel-call{gap:10px}}
+</style>
 </head>
 <body class="page-motion">
 <a href="#main" class="skip">Skip to content</a>
@@ -21,6 +44,11 @@
 
 <section class="motion container page-content">
  <div class="page-intro motion-intro"><h1>Motion</h1><p>Selected automotive cinematography and independent film.</p></div>
+ <article class="film-project motion-reel reel-feature">
+  <div class="reel-frame"><a class="reel-launch" href="https://www.youtube.com/watch?v=7fnjEVC6Xt0" aria-label="Play 2026 automotive showreel"><img src="assets/photos/porsche-field.webp" width="2000" height="1334" alt="" fetchpriority="high" decoding="async" srcset="assets/responsive/preview-porsche-field.webp 900w, assets/photos/porsche-field.webp 2000w, assets/responsive/large-porsche-field.webp 2800w" sizes="(max-width: 1520px) 91vw, 1380px"><span class="reel-call"><span class="reel-play-icon" aria-hidden="true"></span>Watch the showreel</span></a></div>
+  <div class="film-meta"><div><h2>2026 Automotive Showreel</h2><p>Automotive &amp; motorsport cinematography</p></div><span>2:07</span></div>
+  <div class="reel-caption"><div class="reel-links"><button class="reel-reset" type="button" hidden>Close player</button><a href="https://www.youtube.com/watch?v=7fnjEVC6Xt0">Watch on YouTube</a></div></div>
+ </article>
  <div class="film-grid">
   <article class="film-project">
    <video controls playsinline preload="none" width="960" height="540" poster="assets/photos/pre-stage-poster.webp" aria-label="Pre-stage — automotive event video"><source src="assets/video/pre-stage.mp4" type="video/mp4">Your browser does not support this video. <a href="assets/video/pre-stage.mp4">Open the film</a>.</video>
@@ -37,5 +65,33 @@
 </main>
 <footer class="site-footer"><div class="container"><span>© Michael Maguire 2026</span><a href="https://www.instagram.com/magmotormedia/" target="_blank" rel="noopener noreferrer">@magmotormedia</a><a href="contact.html?v=12">Contact</a></div></footer>
 
+<script>
+document.querySelectorAll('.reel-feature').forEach(function(feature) {
+  var launch=feature.querySelector('.reel-launch');
+  var reset=feature.querySelector('.reel-reset');
+  var frame=feature.querySelector('.reel-frame');
+  var player=null;
+  launch.addEventListener('click',function(event) {
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+    event.preventDefault();
+    if(player) return;
+    player=document.createElement('iframe');
+    player.title='Michael Maguire — 2026 automotive showreel';
+    player.src='https://www.youtube-nocookie.com/embed/7fnjEVC6Xt0?autoplay=1&playsinline=1&rel=0';
+    player.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen=true;
+    player.referrerPolicy='strict-origin-when-cross-origin';
+    frame.appendChild(player);
+    launch.hidden=true;
+    reset.hidden=false;
+  });
+  reset.addEventListener('click',function() {
+    if(player) player.remove();
+    player=null;
+    launch.hidden=false;
+    reset.hidden=true;
+  });
+});
+</script>
 </body>
 </html>
