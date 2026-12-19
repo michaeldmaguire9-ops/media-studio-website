@@ -213,3 +213,51 @@ dialog p{color:var(--muted);margin-bottom:24px;max-width:650px}
 /* The lead portrait is intentionally held until a replacement is selected. */
 .about-without-portrait{grid-template-columns:1fr}
 .about-without-portrait .bio{margin-top:24px;max-width:760px}
+
+
+/* Personal introduction and experience, separate from selected work. */
+.about-personal{grid-template-columns:1fr minmax(220px,.52fr);align-items:center;gap:clamp(28px,6vw,90px)}
+.about-personal .bio p{font-size:clamp(18px,1.8vw,24px);max-width:720px}
+.about-personal .bio p+p{margin-top:17px}
+.about-personal .about-portrait{max-width:400px}
+.about-personal .about-portrait img{max-height:none;aspect-ratio:4/5;object-fit:cover;object-position:center 36%}
+.about-experience-link{margin-top:27px}
+.about-people{margin-top:clamp(35px,5vw,66px)}
+.people-intro{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(16px,5vw,75px);align-items:start;margin-bottom:26px}
+.people-intro h2,.experience-heading h2{font-size:clamp(29px,3.5vw,50px);line-height:1.05;letter-spacing:-.045em}
+.people-intro p,.experience-heading p{color:var(--muted);font-size:16px;line-height:1.65;max-width:710px}
+.people-intro p+p{margin-top:12px}
+.people-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.people-grid figure{min-width:0;background:var(--frame)}
+.people-grid img{aspect-ratio:5/4;object-fit:cover;object-position:center 30%}
+.experience-page .experience{margin-bottom:clamp(32px,5vw,66px)}
+.experience-production,.experience-systems{border-top:1px solid var(--line);padding-top:clamp(24px,4vw,44px);margin-top:clamp(30px,5vw,65px)}
+.experience-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:20px;align-items:end;margin-bottom:22px}
+.production-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.production-grid figure{min-width:0}
+.production-grid img{aspect-ratio:4/3;object-fit:cover;object-position:center}
+.production-grid figure:nth-child(3) img{object-position:center 35%}
+.production-grid figcaption{font-size:12px;color:var(--muted);margin-top:8px}
+.experience-systems .equipment-grid{padding:16px 0 0;border-top:1px solid var(--line)}
+.experience-systems .equipment-grid h4{font-size:16px}
+.experience-systems .equipment-grid p{font-size:15px;line-height:1.6}
+.experience-page .service-bottom{margin-top:35px;border-top:1px solid var(--line)}
+@media(max-width:760px){
+ .about-personal{grid-template-columns:1fr minmax(180px,.55fr);gap:25px}
+ .people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .header-inner nav{flex-wrap:wrap;justify-content:space-between;gap:3px clamp(6px,1.8vw,12px)}
+ .header-inner nav a{font-size:13px}
+}
+@media(max-width:600px){
+ .about-personal,.people-intro,.experience-heading{grid-template-columns:1fr;gap:17px}
+ .about-personal .about-portrait{max-width:340px;justify-self:start}
+ .about-personal .bio p{font-size:18px}
+ .about-personal .bio p+p{margin-top:14px}
+ .people-grid{gap:9px}
+ .experience-heading h2{font-size:31px}
+ .production-grid{grid-template-columns:1fr;gap:20px}
+ .production-grid img{height:auto;aspect-ratio:auto}
+ .production-grid figure:nth-child(3){max-width:320px}
+}
